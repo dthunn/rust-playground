@@ -1,0 +1,13 @@
+# Build output
+/target
+
+# Backup files created by rustfmt
+**/*.rs.bk
+
+# Debug symbols on Windows (MSVC)
+*.pdb
+
+# Editor / OS files
+.idea/
+.vscode/
+.DS_Store
