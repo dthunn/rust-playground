@@ -1,4 +1,4 @@
-//! End-to-end tests: real router, real middleware, in-memory store.
+//! End to end tests: real router, real middleware, in-memory store.
 //! Requests go through `tower::ServiceExt::oneshot`, so no port is opened.
 
 use axum::{
