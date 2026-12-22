@@ -4,7 +4,7 @@ use uuid::Uuid;
 
 use crate::error::AppError;
 
-/// A stored user.
+
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 pub struct User {
     pub id: Uuid,
