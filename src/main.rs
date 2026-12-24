@@ -1,12 +1,28 @@
-use rust_playground::{app, config::Config, state::AppState, telemetry};
+use rust_playground::{
+    app,
+    config::{Config, DatabaseConfig},
+    db,
+    state::AppState,
+    telemetry,
+};
 use tokio::net::TcpListener;
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    // Load `.env` for local development. Missing file is fine; real
+    // environment variables always win.
+    let _ = dotenvy::dotenv();
     telemetry::init();
 
     let config = Config::from_env()?;
-    let state = AppState::in_memory();
+    let db_config = DatabaseConfig::from_env()?;
+    tracing::info!(?config, ?db_config, "configuration loaded");
+
+    if db_config.run_migrations {
+        db::run_migrations(&db_config.url).await?;
+    }
+    let pool = db::connect(&db_config).await?;
+    let state = AppState::postgres(pool);
     let app = app::build(state, &config);
 
     let listener = TcpListener::bind(config.addr()).await?;

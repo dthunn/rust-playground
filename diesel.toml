@@ -1,0 +1,9 @@
+# Config for diesel_cli (`cargo install diesel_cli --no-default-features --features postgres`).
+# `diesel migration run` regenerates src/db/schema.rs from the live database.
+
+[print_schema]
+file = "src/db/schema.rs"
+custom_type_derives = ["diesel::query_builder::QueryId", "Clone"]
+
+[migrations_directory]
+dir = "migrations"

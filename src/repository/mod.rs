@@ -1,10 +1,12 @@
-//! Storage layer. The service only talks to the `UserRepository` trait, so
-//! swapping the in-memory store for Postgres (e.g. via sqlx) means writing one
-//! new impl and changing one line in `AppState`. Nothing else moves.
+//! Storage layer. The service only talks to the `UserRepository` trait;
+//! `PgUserRepository` is the production impl and `InMemoryUserRepository`
+//! is a dependency-free stand-in for tests.
 
 mod in_memory;
+mod postgres;
 
 pub use in_memory::InMemoryUserRepository;
+pub use postgres::PgUserRepository;
 
 use async_trait::async_trait;
 use thiserror::Error;

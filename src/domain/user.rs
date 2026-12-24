@@ -4,7 +4,6 @@ use uuid::Uuid;
 
 use crate::error::AppError;
 
-
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 pub struct User {
     pub id: Uuid,

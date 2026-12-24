@@ -27,7 +27,8 @@ impl UserService {
     pub async fn create(&self, input: CreateUser) -> AppResult<User> {
         let now = Utc::now();
         let user = User {
-            id: Uuid::new_v4(),
+            // v7 ids are time-ordered: friendlier to B-tree indexes than random v4.
+            id: Uuid::now_v7(),
             name: validate_name(&input.name)?,
             email: validate_email(&input.email)?,
             created_at: now,
