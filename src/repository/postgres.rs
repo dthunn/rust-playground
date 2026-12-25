@@ -36,7 +36,7 @@ impl PgUserRepository {
 }
 
 /// The database row. Kept separate from the domain `User` so the domain type
-/// doesn't depend on Diesel and the table can evolve on its own.
+/// doesn't depend on Diesel and the table can evolve on its own
 #[derive(Debug, Queryable, Selectable, Insertable)]
 #[diesel(table_name = users, check_for_backend(diesel::pg::Pg))]
 struct UserRow {
